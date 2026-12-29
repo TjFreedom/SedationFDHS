@@ -115,24 +115,21 @@
   }
   </script>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EKJHP4KDJ7"></script>
+  <!-- Consent: Google Analytics and Microsoft Clarity load only after the
+       visitor accepts. /fdh-consent.js sets Google Consent Mode defaults to
+       denied, shows the banner and loads the tools on consent. -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-EKJHP4KDJ7');
+    window.FDH_CONSENT_CONFIG = {
+      siteName: 'Bear Glasgow Dental',
+      accent: '#1D3780',
+      privacyUrl: '/privacy-policy.html',
+      google: { analytics: ['G-EKJHP4KDJ7'] },
+      clarity: 'ypyfc4y1xd',
+      vendors: { analytics: ['Google Analytics', 'Microsoft Clarity'] },
+      logEndpoint: '/.netlify/functions/consent-log'
+    };
   </script>
-
-  <!-- Microsoft Clarity -->
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "ypyfc4y1xd");
-  </script>
+  <script src="/fdh-consent.js"></script>
 </head>
 
 <body>
@@ -557,6 +554,7 @@
         <p>&copy; <span id="year"></span> Bear Glasgow Dental. All rights reserved. | 1290 Peoples Plaza, Newark, DE 19702</p>
         <nav aria-label="Legal navigation">
           <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/privacy-policy.html" data-fdh-consent-open>Your Privacy Choices</a>
           <a href="/sitemap.xml">Sitemap</a>
         </nav>
       </div>
