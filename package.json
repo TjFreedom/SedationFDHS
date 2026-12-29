@@ -4,6 +4,7 @@
   "type": "module",
   "description": "delawaresedation.com static site plus the Patient Education Netlify Function (Opinly)",
   "dependencies": {
+    "@netlify/blobs": "^11.1.15",
     "@opinly/backend": "^1.6.0",
     "@opinly/shared": "^1.6.0"
   }
